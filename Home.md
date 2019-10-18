@@ -29,10 +29,19 @@ TseerAgent TseerServer在build 目录 中
 3.登录mysql 终端，创建db  ；create database tseer; 
 4. 在mysql终端，导入数据。 source /data/soft/TSeer/build/mysql/db.sql
 
-六，启动TseerAgent
+六，启动TseerServer
 1. mkdir -p /usr/local/Tseer/TseerServer/bin 
 2. cp /data/soft/TSeer/build/cmake/installscript.tgz /usr/local/Tseer/TseerServer/bin
 3. cp /data/soft/TSeer/build/TseerServer/TseerServer/bin/TseerServer /usr/local/Tseer/TseerServer/bin/
 4.  cp /data/soft/TSeer/build/TseerServer/TseerServer/conf/TseerServer.conf /usr/local/Tseer/TseerServer/conf/
 5. /usr/local/Tseer/TseerServer/conf/TseerServer.conf ,修改 store=mysql .  及 mysql 的配置。 注意：启动时，查看  tail -f  /usr/local/Tseer/TseerServer/app_log/Tseer/TseerServer/Tseer.TseerServer_db.log  日志，防止DB配置错误等。
 6. 启动服务 ./TseerServer --config=../conf/TseerServer.conf
+
+七，启动TseerAgent
+
+1,mkdir -p /usr/local/Tseer/TseerAgent/bin
+2. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin
+3.  cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/
+4. ./TseerAgent --config=../conf/TseerAgent.conf 
+5. 查看启动日志  tail -f /usr/local/Tseer/TseerAgent/app_log/Tseer/TseerAgent/Tseer.TseerAgent.log 
+ 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，貌似是正常的。
