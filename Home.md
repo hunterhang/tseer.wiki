@@ -97,8 +97,8 @@ export PATH=$PATH:$MAVEN_HOME/bin
 
 十，安装 admin后端的java程序(resin与TSeerServer部署在同一台机器)
 1. 进入 /data/soft/TSeer/web
-1. 修改 web/src/main/resources/system.properties 文件，seer.api.url=http://127.0.0.1:9904/v1/interface， seer.agent.onekey.install.url=http://127.0.0.1:9904/installscript
-1. 修改 web/src/main/resources/seer.conf,locator = Tseer.TseerServer.QueryObj@tcp -h 127.0.0.1 -p 9903 -t 50000
+1. 修改 web/src/main/resources/system.properties 文件，seer.api.url=http://${TseerServer机器的IP}:9904/v1/interface， seer.agent.onekey.install.url=http://${TseerServer机器的IP}:9904/installscript
+1. 修改 web/src/main/resources/seer.conf,locator = Tseer.TseerServer.QueryObj@tcp -h ${TseerServer机器的IP} -p 9903 -t 50000
 1. 修改 web/src/main/resources/system.properties,seer.agent.onekey.install.url=http://${TseerServer的机器IP}:9904/installscript
 1. 执行mvn install，成功后，在target目录 生成了 seer-1.0.0-SNAPSHOT.war* 的发布包。
 1. cp web/target/seer-1.0.0-SNAPSHOT.war /usr/local/resin/webapps/
