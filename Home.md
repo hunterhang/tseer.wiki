@@ -27,9 +27,9 @@ git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包
 3.将build中的 CMakeLists.txt 拷贝到 ../ 层中，再执行 cmake .. ,再make 
 
 cmake ../ -DINSTALL_PATH=/usr/local/tseer -DUSE_MYSQL=ON -DMYSQL_DIR=/usr/local/mysql 
-make 
-make install 
-TseerAgent TseerServer在build 目录 中 
+make   
+make install   
+TseerAgent TseerServer在build 目录 中   
 
 3. cd  /data/soft/TSeer/build/TseerServer/TseerServer/bin ; 
 执行 ./TseerServer --config=../conf/TseerServer.conf 
