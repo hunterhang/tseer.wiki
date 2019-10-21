@@ -19,11 +19,12 @@ wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x8
 
 三，安装rapidjson
 git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包。
-修改CMAKELIST 中的rapidjson/include 的路径
+
 
 四，安装tseer
 1. 修改TseerAgent 和 TseerServer中的安装路径 ，installpath=/usr/local
-2.将build中的 CMakeLists.txt 拷贝到 ../ 层中，再执行 cmake .. ,再make 
+2. 修改TseerAgent中的CMakeList.txt,添加rapidjson的路径。（可参考CMakeList.txt中的写法，或者直接看本项目中的CMakeList.txt，本项目已经修改过了）
+3.将build中的 CMakeLists.txt 拷贝到 ../ 层中，再执行 cmake .. ,再make 
 
 cmake ../ -DINSTALL_PATH=/usr/local/tseer -DUSE_MYSQL=ON -DMYSQL_DIR=/usr/local/mysql 
 make 
