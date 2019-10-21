@@ -104,7 +104,87 @@ export PATH=$PATH:$MAVEN_HOME/bin
 * Agent 支持Http协议，接口详细见 TSeerAgent/test 目录下的PHP测试文件(https://github.com/hunterhang/tseer/blob/master/TSeer/TseerAgent/test/socket_client.php )
 * 新增了2个文件（RouterHttpImp.cpp，RouterHttpImp.h），修改了 TseerAgentServer.cpp 文件，TSeerAgent/CMakeList.txt中新增rapidjson的路径引用。  
 * Http接口，只是将之前的tars协议转换成json协议。  
+### Agent新增的Http接口
+##### getRouterNode 获取调用 的IP，Port
+* url: /getRouterNode
+* body:
+```{
+"obj":"",
+"identifier":"",
+"lbType":"lbType",
+"getType":"getType"
+}
+```
+* 协议说明：
+```
+//向Agent查询服务节点的数据结构
+struct AgentRouterRequest
+{
+1 optional LB_GET_TYPE getType;		//获取方式，必填
+2 optional LB_TYPE lbType;		//负载均衡方式，按照需要填写
+3 optional string obj;			//请求服务路由名称，必填
+4 optional string setname;		//set信息，当按照SET方式获取时必填
+6 optional string apiVer;		//API的版本号的版本号，选填
+7 optional long hashKey;		//hash key，选择哈希负载均衡时必填
+8 optional string identifier;	        //进程号，用于区分客户端,必填
+};
+//上面的结构体为请求参数说明，下面为返回结构体的说明
+//服务节点信息
+struct RouterNodeInfo
+{
+  1 optional string ip;		    //服务ip地址
+  2 optional int  	port;		//端口
+  3 optional bool   isTcp;		//是否使用TCP，否则为UDP
+  4 optional int    weight;	    //静态权重
+  5 optional string setname;    //set信息，只当节点开启了set才有
+};
 
+//从Agent获取服务节点的数据结构
+struct AgentRouterResponse
+{
+1 optional LB_GET_TYPE getType;	//获取方式（已废弃）
+2 optional string obj;	//服务路由名称
+3 optional string setname;		//set信息
+4 optional vector<RouterNodeInfo> resultList; //服务节点信息
+};
+```
+##### reportStat 上报接口调用状态
+* url: /reportStat
+* body:
+```{
+        "localIp"=>"127.0.0.1",
+        "timeCost"=>30,
+        "ret"=>0,
+        "moduleName"=>"HSB.YouPin.User.Auth",
+        "ip"=>"127.0.0.1",
+        "port"=>10086,
+        "obj"=>"HSB.YouPin.User.User",
+        "isTcp"=>true,
+        "lbType"=>"GET_IDC",
+        "getType"=>"LB_TYPE_ALL",
+        "identifier"=>"php"
+}
+```
+* 协议说明：
+```
+//该接口没有响应包，可根据agent日志判断是否上报成功
+//上报调用状态的数据结构
+struct NodeStat {
+1 optional string     localIp;   //本机ip
+2 optional int      timeCost;   //调用耗时
+3 optional int      ret;    //调用返回错误码
+4 optional string     moduleName;      //主调模块名称
+5 optional string     ip;        //被调服务ip
+6 optional int      port;    //被调服务port
+7 optional string     obj;    //被调服务路由名称
+8 optional bool      isTcp;    //是否使用TCP，false为UDP
+9 optional string     setname;   //set信息
+10 optional string     apiVer;       //API的版本号的版本号，选填
+11 optional LB_TYPE     lbType;    //负载均衡方式
+12 optional LB_GET_TYPE    getType;   //获取方式
+13 optional string     identifier;      //进程号，用于区分客户端
+};
+```
 ### 管理端效果展示
 
 ![](img/1.png)
