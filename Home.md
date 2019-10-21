@@ -241,5 +241,15 @@ struct NodeStat {
 ![tcp&udp区别](img/6.png)
 * 结论：以上测试是，通过链接池的方式，agent与进程在同一台机器上。使用UDP，TCP在同一台机器上，时延一样，因为ack机制是异步的；以上测试，CPU负载都非常低。因此，agent采用了tcp协议。
 
+### 在PHP团队的应用
+![](img/7.png)
+说明* 
+1. PHP 实现一个TseerApi的类，做以下几件事情：
+1. 提供两个方法：1)GetRouterNode() ;  2)ReportStat();
+1. 与TarsAgent之间，使用链接池
+1. 由于C++的API中，有负责维护缓存文件；可以考虑，对TseerAgent做二次改造，也维护一个缓存文件，在TseerAgent挂掉时，PHP进程可以读取缓存文件
+1. 注意链接池中的黏包问题，如果此处不好处理，可以考虑将Http协议换成Json协议，并以\n结束，此时需要对Agent做二次改造。
+
+
 
  
