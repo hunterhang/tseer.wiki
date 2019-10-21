@@ -33,13 +33,14 @@ git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包
 * make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer目录
 
 五，导入mysql 
+1. 登录mysql 终端，创建db  ；create database tseer; 
+1. 在mysql终端，导入数据。 source /data/soft/TSeer/build/mysql/db.sql
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_servicegroup_info表的 ‘key’ 字段为 ‘srvkey’; 
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_server_patchs 表的   KEY `index_i_2` (`tgz`(50))，删除掉，以及前面的逗号。
 1. alter table t_node_info modify column cpu_hz varchar(20) default "";
 1. alter table t_node_info modify column cpu_num varchar(20) default "4";          
 1. alter table t_node_info modify column memory_size varchar(20) default "4";  
-1. 登录mysql 终端，创建db  ；create database tseer; 
-1. 在mysql终端，导入数据。 source /data/soft/TSeer/build/mysql/db.sql
+
 
 六，启动TseerServer
 1. mkdir -p /usr/local/Tseer/TseerServer/bin 
