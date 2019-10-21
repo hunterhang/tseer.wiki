@@ -108,7 +108,8 @@ export PATH=$PATH:$MAVEN_HOME/bin
 ##### getRouterNode 获取调用 的IP，Port
 * url: /getRouterNode
 * body:
-```{
+```
+{
 "obj":"",
 "identifier":"",
 "lbType":"lbType",
@@ -151,7 +152,8 @@ struct AgentRouterResponse
 ##### reportStat 上报接口调用状态
 * url: /reportStat
 * body:
-```{
+```
+{
         "localIp"=>"127.0.0.1",
         "timeCost"=>30,
         "ret"=>0,
