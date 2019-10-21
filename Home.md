@@ -222,7 +222,7 @@ struct NodeStat {
 平时时间：0.0001999799770023 ms,总时长：1999.99975 ms
 ```
 * tcp & udp 协议比较
-![](tcp&udp区别.png)
+![](img/tcp&udp区别.png)
 * 结论：以上测试是，通过链接池的方式，agent与进程在同一台机器上。使用UDP，TCP在同一台机器上，时延一样，因为ack机制是异步的；以上测试，CPU负载都非常低。因此，agent采用了tcp协议。
 
 
