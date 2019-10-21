@@ -23,6 +23,7 @@ git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包
 
 
 四，安装tseer
+* 说明 安装前，修改TseerAgent，支持Http协议，来获取IP，port和数据上报，见项目中的代码已经修改，修改的详细见文末的说明。
 1. 修改TseerAgent 和 TseerServer中的安装路径 ，installpath=/usr/local
 1. 修改TseerAgent中的CMakeList.txt,添加rapidjson的路径。（可参考CMakeList.txt中的写法，或者直接看本项目中的CMakeList.txt，本项目已经修改过了）
 1. 将build中的 CMakeLists.txt 拷贝到 ../ 层中，再执行 cmake .. ,再make 
@@ -30,10 +31,6 @@ git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包
 * cmake ../ -DINSTALL_PATH=/usr/local/tseer -DUSE_MYSQL=ON -DMYSQL_DIR=/usr/local/mysql 
 * make   
 * make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer目录
-
-1. cd  /data/soft/TSeer/build/TseerServer/TseerServer/bin ; 
-执行 ./TseerServer --config=../conf/TseerServer.conf 
-在/usr/local 目录 下生成对应进程目录 
 
 五，导入mysql 
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_servicegroup_info表的 ‘key’ 字段为 ‘srvkey’; 
@@ -59,11 +56,9 @@ git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包
 1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/
 1. ./TseerAgent --config=../conf/TseerAgent.conf 
 1. 查看启动日志  tail -f /usr/local/Tseer/TseerAgent/app_log/Tseer/TseerAgent/Tseer.TseerAgent.log 
-1. 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，貌似是正常的。
+1. 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，表示数据库字段有问题，需要修改，暂时忽略，下文中有修改mysql字段的地方，修改后即可
 
-八，修改TseerAgent，支持Http协议，来获取IP，port和数据上报。
-
-九，安装java jdk
+八，安装java jdk
 * linux版本，解压后，重命名为jdk,并拷贝到/usr/local/jdk目录 
 十，安装maven
 1. wget http://apache.fayea.com/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -85,7 +80,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 
 * 保存后，执行 source /etc/profile
 
-十一，安装resin，类似于apache程序
+九，安装resin，类似于apache程序
 1. tar -xvf resin-4.0.49.tar.gz.  
 2. mv resin-4.0.49 resin
 3. mv resin /usr/local     
@@ -94,7 +89,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 `替换添加`
 `<web-app id="/" root-directory="webapps/seer-1.0.0-SNAPSHOT"/>`
 
-十二，安装 admin后端的java程序
+十，安装 admin后端的java程序
 1. 进入 /data/soft/TSeer/web
 1. 修改 web/src/main/resources/system.properties 文件，seer.api.url=http://127.0.0.1:9904/v1/interface， seer.agent.onekey.install.url=http://127.0.0.1:9904/installscript
 1. 修改 web/src/main/resources/seer.conf,locator = Tseer.TseerServer.QueryObj@tcp -h 127.0.0.1 -p 9903 -t 50000
@@ -103,7 +98,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 1. 启动resin
 * 注意：公司网络不稳定，多执行几次，直到安装成功; 127.0.0.1 是指TseerServer的服务对应的IP，自行根据实际情况修改。修改后，需要重新mvn install
 
-十三，测试结果
+十一，测试结果
 1. TCP脚本执行，一秒钟执行5000次（获取，上报），cpu负载很低，TCP协议。
 
 ### 二次改造的说明
