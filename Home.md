@@ -104,7 +104,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 1. TCP脚本执行，一秒钟执行5000次（获取，上报），cpu负载很低，TCP协议。
 
 ### 二次改造的说明
-* Agent 支持Http协议，接口详细见 TSeerAgent/test 目录下的PHP测试文件。  
+* Agent 支持Http协议，接口详细见 TSeerAgent/test 目录下的PHP测试文件(https://github.com/hunterhang/tseer/blob/master/TSeer/TseerAgent/test/socket_client.php )
 * 新增了2个文件（RouterHttpImp.cpp，RouterHttpImp.h），修改了 TseerAgentServer.cpp 文件，TSeerAgent/CMakeList.txt中新增rapidjson的路径引用。  
 * Http接口，只是将之前的tars协议转换成json协议。  
 
