@@ -243,12 +243,15 @@ struct NodeStat {
 
 ### 在PHP团队的应用
 ![](img/7.png)
-说明* 
+* 说明
 1. PHP 实现一个TseerApi的类，做以下几件事情：
 1. 提供两个方法：1)GetRouterNode() ;  2)ReportStat();
 1. 与TarsAgent之间，使用链接池
 1. 由于C++的API中，有负责维护缓存文件；可以考虑，对TseerAgent做二次改造，也维护一个缓存文件，在TseerAgent挂掉时，PHP进程可以读取缓存文件
-1. 注意链接池中的黏包问题，如果此处不好处理，可以考虑将Http协议换成Json协议，并以\n结束，此时需要对Agent做二次改造。
+1. 注意链接池中的黏包问题，如果此处不好处理，可以考虑将Http协议换成Json协议，并以\n结束，此时需要对Agent做二次改造
+* 其它优化点
+1. Admin管理端，目前没有权限管理，需要优化
+
 
 
 
