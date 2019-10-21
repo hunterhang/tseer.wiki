@@ -1,6 +1,8 @@
 ### Tseer 安装很多坑，在此整理一下子简单的安装方法。
 ### 本文章，没有使用默认的etcd存储，使用了mysql 存储。
 #### 环境依赖
+-以下依赖中，gcc/g==,bison,flex,cmake 都可以通过yum 安装，本文中不再详细描述
+
 * （以下的gcc/bison/flex/cmake的安装，并没有在以下说明，通过yum或者apt-get安装即可） 
 * linux内核版本:	2.6.18及以上版本（操作系统依赖）  
 * gcc/g++版本:	4.8.1及以上版本 (支持c++11)、glibc-devel（c++语言框架依赖,源码编译依赖）  
@@ -11,7 +13,7 @@
 * Java JDK版本：	web管理系统（最低1.8）  
 * Maven版本：	2.2.1及以上版本（web管理系统、java语言框架依赖）  
 * rapidjson版本:	1.0.2版本（c++语言框架依赖,源码编译依赖）  
-  
+
 
 一，编译Tarscpp
 wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x86_64.tar.gz
@@ -20,7 +22,7 @@ wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x8
 二，修改TSeer中的build中的CMakeList.txt的tars路径，本项目已经修改。
 
 三，安装rapidjson
-git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包。
+* git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包。
 
 
 四，安装tseer
@@ -56,6 +58,7 @@ git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包
 1. mkdir -p /usr/local/Tseer/TseerAgent/bin
 1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin
 1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/
+1. vim /usr/local/Tseer/TseerAgent/conf/TseerAgent.conf，修改 localip=10.0.30.31 为本机的IP
 1. ./TseerAgent --config=../conf/TseerAgent.conf 
 1. 查看启动日志  tail -f /usr/local/Tseer/TseerAgent/app_log/Tseer/TseerAgent/Tseer.TseerAgent.log 
 1. 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，表示数据库字段有问题，需要修改，暂时忽略，下文中有修改mysql字段的地方，修改后即可
