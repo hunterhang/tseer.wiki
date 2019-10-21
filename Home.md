@@ -108,6 +108,9 @@ export PATH=$PATH:$MAVEN_HOME/bin
 * 新增了2个文件（RouterHttpImp.cpp，RouterHttpImp.h），修改了 TseerAgentServer.cpp 文件，TSeerAgent/CMakeList.txt中新增rapidjson的路径引用。  
 * Http接口，只是将之前的tars协议转换成json协议。  
 
+### 管理端效果展示
+
+
   
 
 
