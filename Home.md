@@ -54,8 +54,7 @@ wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x8
 1. vim /usr/local/Tseer/TseerServer/conf/TseerServer.conf,localip=${本机的IP}
 1. 启动服务 ./TseerServer --config=../conf/TseerServer.conf
 
-七，启动TseerAgent
-
+七，调试 TseerAgent
 1. mkdir -p /usr/local/Tseer/TseerAgent/bin
 1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin
 1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/
@@ -63,6 +62,7 @@ wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x8
 1. ./TseerAgent --config=../conf/TseerAgent.conf 
 1. 查看启动日志  tail -f /usr/local/Tseer/TseerAgent/app_log/Tseer/TseerAgent/Tseer.TseerAgent.log 
 1. 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，表示数据库字段有问题，需要修改，暂时忽略，下文中有修改mysql字段的地方，修改后即可
+1. 打包TseerAgent 和 TseerAgent.conf 为tgz文件，下载到桌面备用。接后续【安装 TseerAgent】章节
 
 八，安装java jdk
 * linux版本，解压后，重命名为jdk,并拷贝到/usr/local/jdk目录 
@@ -104,6 +104,15 @@ export PATH=$PATH:$MAVEN_HOME/bin
 1. cp web/target/seer-1.0.0-SNAPSHOT.war /usr/local/resin/webapps/
 1. 启动resin
 * 注意：公司网络不稳定，多执行几次，直到安装成功; 127.0.0.1 是指TseerServer的服务对应的IP，自行根据实际情况修改。修改后，需要重新mvn install
+1. 在浏览器打开 http://${WebAdminIP}：8080 ，成功访问，无报错，则表示WebAdmin安装成功。
+
+十一，安装TseerAgent(按理来讲，应该放到Admin Web搭建好以后，再写这一章节，自行理解这一点)
+1. 调试完成TseerAgent以后，打包TseerAgent目录（包含bin文件和配置文件），以tgz结尾。后续将该将压缩包，通过web界面上传到包管理系统中
+2. 上传TseerAgent包到发布包管理；
+3. 在新机器上安装时，在新机器上输入 wget -q http://10.0.30.31:9904/router_agent?os=CentOs-6.2-64 -O TseerAger.v0.0.2.tgz，下载刚才打包的文件。注意：os 要与上传包文件的名称一致。
+4. 下载tgz包以后，解压到/usr/local/Tseer/目录下，修改TseerAgent.conf配置文件中的 localip=${TseerServer的机器IP}
+5. 启动 TseerAgent .
+6. 观察日志看是否有报错，日志目录在启动时，可见其路径。也可以通过下文提到的 socket_client.php来验证接口是否可用。
 
 ### 二次改造的说明
 * Agent 支持Http协议，接口详细见 TSeerAgent/test 目录下的PHP测试文件(https://github.com/hunterhang/tseer/blob/master/TSeer/TseerAgent/test/socket_client.php )
