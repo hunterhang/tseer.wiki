@@ -51,6 +51,7 @@ wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x8
 1. cp /data/soft/TSeer/build/TseerServer/TseerServer/bin/TseerServer /usr/local/Tseer/TseerServer/bin/
 1. cp /data/soft/TSeer/build/TseerServer/TseerServer/conf/TseerServer.conf /usr/local/Tseer/TseerServer/conf/
 1. /usr/local/Tseer/TseerServer/conf/TseerServer.conf ,修改 store=mysql .  及 mysql 的配置。 注意：启动时，查看  tail -f  /usr/local/Tseer/TseerServer/app_log/Tseer/TseerServer/Tseer.TseerServer_db.log  日志，防止DB配置错误等。
+1. vim /usr/local/Tseer/TseerServer/conf/TseerServer.conf,localip=${本机的IP}
 1. 启动服务 ./TseerServer --config=../conf/TseerServer.conf
 
 七，启动TseerAgent
