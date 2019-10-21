@@ -23,7 +23,7 @@ git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包
 
 四，安装tseer
 1. 修改TseerAgent 和 TseerServer中的安装路径 ，installpath=/usr/local
-2.将build中的CMAKELIST 拷贝到 ../ 层中，再执行 cmake .. ,再make 
+2.将build中的 CMakeLists.txt 拷贝到 ../ 层中，再执行 cmake .. ,再make 
 
 cmake ../ -DINSTALL_PATH=/usr/local/tseer -DUSE_MYSQL=ON -DMYSQL_DIR=/usr/local/mysql 
 make 
