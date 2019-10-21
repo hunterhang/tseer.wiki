@@ -1,15 +1,16 @@
 ### Tseer 安装很多坑，在此整理一下子简单的安装方法。
 ### 本文章，没有使用默认的etcd存储，使用了mysql 存储。
-环境依赖：（以下的gcc/bison/flex/cmake的安装，并没有在以下说明，通过yum或者apt-get安装即可） 
-linux内核版本:	2.6.18及以上版本（操作系统依赖）  
-gcc/g++版本:	4.8.1及以上版本 (支持c++11)、glibc-devel（c++语言框架依赖,源码编译依赖）  
-bison工具版本:	2.5及以上版本（c++语言框架依赖,源码编译依赖）  
-flex工具版本:	2.5及以上版本（c++语言框架依赖,源码编译依赖）  
-cmake版本：	2.8.8及以上版本（c++语言框架依赖,源码编译依赖）  
-resin版本：	4.0.49及以上版本（web管理系统依赖,源码编译依赖）  
-Java JDK版本：	web管理系统（最低1.8）  
-Maven版本：	2.2.1及以上版本（web管理系统、java语言框架依赖）  
-rapidjson版本:	1.0.2版本（c++语言框架依赖,源码编译依赖）  
+#### 环境依赖
+* （以下的gcc/bison/flex/cmake的安装，并没有在以下说明，通过yum或者apt-get安装即可） 
+* linux内核版本:	2.6.18及以上版本（操作系统依赖）  
+* gcc/g++版本:	4.8.1及以上版本 (支持c++11)、glibc-devel（c++语言框架依赖,源码编译依赖）  
+* bison工具版本:	2.5及以上版本（c++语言框架依赖,源码编译依赖）  
+* flex工具版本:	2.5及以上版本（c++语言框架依赖,源码编译依赖）  
+* cmake版本：	2.8.8及以上版本（c++语言框架依赖,源码编译依赖）  
+* resin版本：	4.0.49及以上版本（web管理系统依赖,源码编译依赖）  
+* Java JDK版本：	web管理系统（最低1.8）  
+* Maven版本：	2.2.1及以上版本（web管理系统、java语言框架依赖）  
+* rapidjson版本:	1.0.2版本（c++语言框架依赖,源码编译依赖）  
   
 
 一，编译Tarscpp
@@ -23,13 +24,13 @@ git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包
 
 四，安装tseer
 1. 修改TseerAgent 和 TseerServer中的安装路径 ，installpath=/usr/local
-2. 修改TseerAgent中的CMakeList.txt,添加rapidjson的路径。（可参考CMakeList.txt中的写法，或者直接看本项目中的CMakeList.txt，本项目已经修改过了）  
-3.将build中的 CMakeLists.txt 拷贝到 ../ 层中，再执行 cmake .. ,再make 
+1. 修改TseerAgent中的CMakeList.txt,添加rapidjson的路径。（可参考CMakeList.txt中的写法，或者直接看本项目中的CMakeList.txt，本项目已经修改过了）
+1. 将build中的 CMakeLists.txt 拷贝到 ../ 层中，再执行 cmake .. ,再make 
 
-cmake ../ -DINSTALL_PATH=/usr/local/tseer -DUSE_MYSQL=ON -DMYSQL_DIR=/usr/local/mysql 
-make   
-make install   
-TseerAgent TseerServer在build 目录 中   
+* cmake ../ -DINSTALL_PATH=/usr/local/tseer -DUSE_MYSQL=ON -DMYSQL_DIR=/usr/local/mysql 
+* make   
+* make install   
+* TseerAgent TseerServer在build 目录 中   
 
 3. cd  /data/soft/TSeer/build/TseerServer/TseerServer/bin ; 
 执行 ./TseerServer --config=../conf/TseerServer.conf 
@@ -37,42 +38,42 @@ TseerAgent TseerServer在build 目录 中
 
 五，导入mysql 
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_servicegroup_info表的 ‘key’ 字段为 ‘srvkey’; 
-2. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_server_patchs 表的   KEY `index_i_2` (`tgz`(50))，删除掉，以及前面的逗号。
-3. alter table t_node_info modify column cpu_hz varchar(20) default "";
-4. alter table t_node_info modify column cpu_num varchar(20) default "4";          
-5. alter table t_node_info modify column memory_size varchar(20) default "4";  
-5.登录mysql 终端，创建db  ；create database tseer; 
-6. 在mysql终端，导入数据。 source /data/soft/TSeer/build/mysql/db.sql
+1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_server_patchs 表的   KEY `index_i_2` (`tgz`(50))，删除掉，以及前面的逗号。
+1. alter table t_node_info modify column cpu_hz varchar(20) default "";
+1. alter table t_node_info modify column cpu_num varchar(20) default "4";          
+1. alter table t_node_info modify column memory_size varchar(20) default "4";  
+1. 登录mysql 终端，创建db  ；create database tseer; 
+1. 在mysql终端，导入数据。 source /data/soft/TSeer/build/mysql/db.sql
 
 六，启动TseerServer
 1. mkdir -p /usr/local/Tseer/TseerServer/bin 
-2. cp /data/soft/TSeer/build/cmake/installscript.tgz /usr/local/Tseer/TseerServer/bin
-3. cp /data/soft/TSeer/build/TseerServer/TseerServer/bin/TseerServer /usr/local/Tseer/TseerServer/bin/
-4.  cp /data/soft/TSeer/build/TseerServer/TseerServer/conf/TseerServer.conf /usr/local/Tseer/TseerServer/conf/
-5. /usr/local/Tseer/TseerServer/conf/TseerServer.conf ,修改 store=mysql .  及 mysql 的配置。 注意：启动时，查看  tail -f  /usr/local/Tseer/TseerServer/app_log/Tseer/TseerServer/Tseer.TseerServer_db.log  日志，防止DB配置错误等。
-6. 启动服务 ./TseerServer --config=../conf/TseerServer.conf
+1. cp /data/soft/TSeer/build/cmake/installscript.tgz /usr/local/Tseer/TseerServer/bin
+1. cp /data/soft/TSeer/build/TseerServer/TseerServer/bin/TseerServer /usr/local/Tseer/TseerServer/bin/
+1. cp /data/soft/TSeer/build/TseerServer/TseerServer/conf/TseerServer.conf /usr/local/Tseer/TseerServer/conf/
+1. /usr/local/Tseer/TseerServer/conf/TseerServer.conf ,修改 store=mysql .  及 mysql 的配置。 注意：启动时，查看  tail -f  /usr/local/Tseer/TseerServer/app_log/Tseer/TseerServer/Tseer.TseerServer_db.log  日志，防止DB配置错误等。
+1. 启动服务 ./TseerServer --config=../conf/TseerServer.conf
 
 七，启动TseerAgent
 
-1,mkdir -p /usr/local/Tseer/TseerAgent/bin
-2. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin
-3.  cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/
-4. ./TseerAgent --config=../conf/TseerAgent.conf 
-5. 查看启动日志  tail -f /usr/local/Tseer/TseerAgent/app_log/Tseer/TseerAgent/Tseer.TseerAgent.log 
- 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，貌似是正常的。
+1. mkdir -p /usr/local/Tseer/TseerAgent/bin
+1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin
+1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/
+1. ./TseerAgent --config=../conf/TseerAgent.conf 
+1. 查看启动日志  tail -f /usr/local/Tseer/TseerAgent/app_log/Tseer/TseerAgent/Tseer.TseerAgent.log 
+1. 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，貌似是正常的。
 
 八，修改TseerAgent，支持Http协议，来获取IP，port和数据上报。
 
 九，安装java jdk
-找张本意要安装包。解压后，重命名为jdk,并拷贝到/usr/local/jdk目录 
+* linux版本，解压后，重命名为jdk,并拷贝到/usr/local/jdk目录 
 十，安装maven
-wget http://apache.fayea.com/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
-tar vxf apache-maven-3.2.3-bin.tar.gz
- mv apache-maven-3.3.9 /usr/local/maven  
- 参考：https://www.jianshu.com/p/d3ea950f4191
+1. wget http://apache.fayea.com/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+1. tar vxf apache-maven-3.2.3-bin.tar.gz
+1. mv apache-maven-3.3.9 /usr/local/maven  
+1. 参考：https://www.jianshu.com/p/d3ea950f4191
  
-vim /etc/profile ,添加几面几行
-#java
+* vim /etc/profile ,添加几面几行
+```#java
 export JAVA_HOME=/usr/local/jdk
 export JRE_HOME=${JAVA_HOME}/jre
 export CLASSPATH=.:${JAVA_HOME}/lib:${JRE_HOME}/lib:$CLASSPATH
@@ -81,34 +82,35 @@ export PATH=$PATH:${JAVA_PATH}
 #maven
 export MAVEN_HOME=/usr/local/maven
 export PATH=$PATH:$MAVEN_HOME/bin
+```
 
-保存后，执行 source /etc/profile
+* 保存后，执行 source /etc/profile
 
 十一，安装resin，类似于apache程序
 1. tar -xvf resin-4.0.49.tar.gz.  
 2. mv resin-4.0.49 resin
 3. mv resin /usr/local     
 4. vi /usr/local/resin/conf/resin.xml
-在这句注释下面`webapps can be overridden/extended in the resin.xml`
-替换添加
-<web-app id="/" root-directory="webapps/seer-1.0.0-SNAPSHOT"/>
+* 在这句注释下面`webapps can be overridden/extended in the resin.xml
+`替换添加`
+`<web-app id="/" root-directory="webapps/seer-1.0.0-SNAPSHOT"/>`
 
 十二，安装 admin后端的java程序
 1. 进入 /data/soft/TSeer/web
-2. 修改 web/src/main/resources/system.properties 文件，seer.api.url=http://127.0.0.1:9904/v1/interface， seer.agent.onekey.install.url=http://127.0.0.1:9904/installscript
-3. 修改 web/src/main/resources/seer.conf,locator = Tseer.TseerServer.QueryObj@tcp -h 127.0.0.1 -p 9903 -t 50000
-4. 执行mvn install，成功后，在target目录 生成了 seer-1.0.0-SNAPSHOT.war* 的发布包。
-5. cp web/target/seer-1.0.0-SNAPSHOT.war /usr/local/resin/webapps/
-6. 启动resin
-注意：公司网络不稳定，多执行几次，直到安装成功; 127.0.0.1 是指TseerServer的服务对应的IP，自行根据实际情况修改。修改后，需要重新mvn install
+1. 修改 web/src/main/resources/system.properties 文件，seer.api.url=http://127.0.0.1:9904/v1/interface， seer.agent.onekey.install.url=http://127.0.0.1:9904/installscript
+1. 修改 web/src/main/resources/seer.conf,locator = Tseer.TseerServer.QueryObj@tcp -h 127.0.0.1 -p 9903 -t 50000
+1. 执行mvn install，成功后，在target目录 生成了 seer-1.0.0-SNAPSHOT.war* 的发布包。
+1. cp web/target/seer-1.0.0-SNAPSHOT.war /usr/local/resin/webapps/
+1. 启动resin
+* 注意：公司网络不稳定，多执行几次，直到安装成功; 127.0.0.1 是指TseerServer的服务对应的IP，自行根据实际情况修改。修改后，需要重新mvn install
 
 十三，测试结果
 1. TCP脚本执行，一秒钟执行5000次（获取，上报），cpu负载很低，TCP协议。
 
 ### 二次改造的说明
-1）Agent 支持Http协议，接口详细见 TSeerAgent/test 目录下的PHP测试文件。  
-2）新增了2个文件（RouterHttpImp.cpp，RouterHttpImp.h），修改了 TseerAgentServer.cpp 文件，TSeerAgent/CMakeList.txt中新增rapidjson的路径引用。  
-3）Http接口，只是将之前的tars协议转换成json协议。  
+* Agent 支持Http协议，接口详细见 TSeerAgent/test 目录下的PHP测试文件。  
+* 新增了2个文件（RouterHttpImp.cpp，RouterHttpImp.h），修改了 TseerAgentServer.cpp 文件，TSeerAgent/CMakeList.txt中新增rapidjson的路径引用。  
+* Http接口，只是将之前的tars协议转换成json协议。  
 
   
 
