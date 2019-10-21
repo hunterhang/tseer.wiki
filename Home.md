@@ -59,7 +59,7 @@ wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x8
 1. mkdir -p /usr/local/Tseer/TseerAgent/bin
 1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin
 1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/
-1. vim /usr/local/Tseer/TseerAgent/conf/TseerAgent.conf，修改 localip=10.0.30.31 为本机的IP
+1. vim /usr/local/Tseer/TseerAgent/conf/TseerAgent.conf，修改 localip=10.0.30.31 为TseerServer机器的IP
 1. ./TseerAgent --config=../conf/TseerAgent.conf 
 1. 查看启动日志  tail -f /usr/local/Tseer/TseerAgent/app_log/Tseer/TseerAgent/Tseer.TseerAgent.log 
 1. 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，表示数据库字段有问题，需要修改，暂时忽略，下文中有修改mysql字段的地方，修改后即可
