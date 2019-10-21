@@ -29,10 +29,9 @@ git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包
 
 * cmake ../ -DINSTALL_PATH=/usr/local/tseer -DUSE_MYSQL=ON -DMYSQL_DIR=/usr/local/mysql 
 * make   
-* make install   
-* TseerAgent TseerServer在build 目录 中   
+* make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer目录
 
-3. cd  /data/soft/TSeer/build/TseerServer/TseerServer/bin ; 
+1. cd  /data/soft/TSeer/build/TseerServer/TseerServer/bin ; 
 执行 ./TseerServer --config=../conf/TseerServer.conf 
 在/usr/local 目录 下生成对应进程目录 
 
