@@ -16,6 +16,7 @@
 一，编译Tarscpp
 wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x86_64.tar.gz
 将lib,include 库拷贝到 /usr/local/mysql 中即可。
+
 二，修改TSeer中的build中的CMAKELIST的。tars路径 
 
 三，安装rapidjson
