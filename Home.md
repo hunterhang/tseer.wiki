@@ -100,9 +100,6 @@ export PATH=$PATH:$MAVEN_HOME/bin
 1. 启动resin
 * 注意：公司网络不稳定，多执行几次，直到安装成功; 127.0.0.1 是指TseerServer的服务对应的IP，自行根据实际情况修改。修改后，需要重新mvn install
 
-十一，测试结果
-1. TCP脚本执行，一秒钟执行5000次（获取，上报），cpu负载很低，TCP协议。
-
 ### 二次改造的说明
 * Agent 支持Http协议，接口详细见 TSeerAgent/test 目录下的PHP测试文件(https://github.com/hunterhang/tseer/blob/master/TSeer/TseerAgent/test/socket_client.php )
 * 新增了2个文件（RouterHttpImp.cpp，RouterHttpImp.h），修改了 TseerAgentServer.cpp 文件，TSeerAgent/CMakeList.txt中新增rapidjson的路径引用。  
@@ -116,8 +113,35 @@ export PATH=$PATH:$MAVEN_HOME/bin
 ![](img/4.png)
 ![](img/5.png)
 
-
-
+### 性能测试
+* 单进程，执行10000次（TCP + Http）,每次调用Agent两个接口（/getRouterNode,/reportStat）
+1. [root@HSB-NDEV-001 bin]# php -f socket_client.php 
+```1000
+2000
+3000
+4000
+5000
+6000
+7000
+8000
+9000
+平时时间：0.0001999799520048 ms,总时长：1999.9995 ms
+```
+* 单进程，执行10000次（UDP + Http）,每次调用Agent两个接口（/getRouterNode,/reportStat）
+1. [root@HSB-NDEV-001 bin]# php -f udp_socket_client.php 
+```0.67849300 15716277660
+1000
+2000
+3000
+4000
+5000
+6000
+7000
+8000
+9000
+平时时间：0.0001999799770023 ms,总时长：1999.99975 ms
+```
+结论：使用UDP，TCP在同一台机器上，时延一样；以上测试，CPU负载都非常低。
 
 
  
