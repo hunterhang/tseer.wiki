@@ -117,7 +117,8 @@ export PATH=$PATH:$MAVEN_HOME/bin
 * 注意：公司网络不稳定，多执行几次，直到安装成功; 127.0.0.1 是指TseerServer的服务对应的IP，自行根据实际情况修改。修改后，需要重新mvn install
 1. 在浏览器打开 http://${WebAdminIP}：8080 ，成功访问，无报错，则表示WebAdmin安装成功。
 
-### 安装TseerAgent(按理来讲，应该放到Admin Web搭建好以后，再写这一章节，自行理解这一点)
+### 安装TseerAgent
+> 按理来讲，应该放到Admin Web搭建好以后，再写这一章节，自行理解这一点
 1. 调试完成TseerAgent以后，打包TseerAgent目录（包含bin文件和配置文件），以tgz结尾。后续将该将压缩包，通过web界面上传到包管理系统中
 2. 上传TseerAgent包到发布包管理；
 3. 在新机器上安装时，在新机器上输入 wget -q http://10.0.30.31:9904/router_agent?os=CentOs-6.2-64 -O TseerAger.v0.0.2.tgz，下载刚才打包的文件。注意：os 要与上传包文件的名称一致。
