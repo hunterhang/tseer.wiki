@@ -1,5 +1,5 @@
 ### 说明
-* Tseer 安装教程（Mysql版）（官方的教程是采用ETCD存储的，通过python+ shell来实现一键安装，只支持ETCD存储）
+* **Tseer 安装教程（Mysql版）**（官方的教程是采用ETCD存储的，通过python+ shell来实现一键安装，只支持ETCD存储）
 * 本WIKI 是以mysql存储的tseer安装教程，且是单步安装，易于理解，维护及二次开发.如果本wiki中某个参数配置不对，可直接查看本项目的源码，本项目的源码是编译通过的。所有的源码库都编译安装在/usr/local目录下面
 * 文末，对SDK API 和 Agent的功能做了大概说明
  ###  环境依赖
