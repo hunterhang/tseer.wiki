@@ -274,7 +274,7 @@ struct NodeStat {
 ### TseerAgent 功能解析
 * 监控3个端口，Http(改造后新增的)/Tars ，负责提供2接口给SDK调用；一个接口给TseerServer调用，负责Agent的管理（配置变更，升级，卸载）。
 * 上报数据统计的结构体，每个Obj对应一个ApiRouter <std::string, ApiRouter* > ; 每个ApiRouter 对应一个LoadBalance的对应，负责具体的统计 和负载均衡的工作。
-* 为什么某个机器的调用失败，Agent不通知其它机器？ A机器调用C失败，并不代表B机器调用C失败，因些，不需要相互通知。
+* 为什么某个机器的调用失败，Agent不通知其它机器？ A机器调用C失败，并不代表B机器调用C失败，因些，不需要相互通知（个人理解）。
 
 
 
