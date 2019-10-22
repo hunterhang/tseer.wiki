@@ -17,7 +17,7 @@
 * rapidjson版本:	1.0.2版本（c++语言框架依赖,源码编译依赖）  
 
 
-一，编译Tarscpp
+### 1. 编译Tarscpp
 * wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x86_64.tar.gz
 将lib,include 库拷贝到 /usr/local/mysql 中即可。
 * 安装tarscpp(因为内部通讯协议全部是tars，包括Agent，Server的框架也是使用了tars)
