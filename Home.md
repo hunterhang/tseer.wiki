@@ -49,26 +49,26 @@ make install //执行以后，include 和 lib 在/usr/local/tars 目录
 1. 在mysql终端，导入数据。 source /data/soft/TSeer/build/mysql/db.sql
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_servicegroup_info表的 ‘key’ 字段为 ‘srvkey’; 
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_server_patchs 表的   KEY `index_i_2` (`tgz`(50))，删除掉，以及前面的逗号。
-1. alter table t_node_info modify column cpu_hz varchar(20) default "";
-1. alter table t_node_info modify column cpu_num varchar(20) default "4";          
-1. alter table t_node_info modify column memory_size varchar(20) default "4";  
+1. ```alter table t_node_info modify column cpu_hz varchar(20) default "";```
+1. ```alter table t_node_info modify column cpu_num varchar(20) default "4";```          
+1. ```alter table t_node_info modify column memory_size varchar(20) default "4"; ``` 
 
 
 ### 启动TseerServer
-1. mkdir -p /usr/local/Tseer/TseerServer/bin 
-1. cp /data/soft/TSeer/build/cmake/installscript.tgz /usr/local/Tseer/TseerServer/bin
-1. cp /data/soft/TSeer/build/TseerServer/TseerServer/bin/TseerServer /usr/local/Tseer/TseerServer/bin/
-1. cp /data/soft/TSeer/build/TseerServer/TseerServer/conf/TseerServer.conf /usr/local/Tseer/TseerServer/conf/
-1. /usr/local/Tseer/TseerServer/conf/TseerServer.conf ,修改 store=mysql .  及 mysql 的配置。 注意：启动时，查看  tail -f  /usr/local/Tseer/TseerServer/app_log/Tseer/TseerServer/Tseer.TseerServer_db.log  日志，防止DB配置错误等。
+1. ```mkdir -p /usr/local/Tseer/TseerServer/bin ```
+1. ```cp /data/soft/TSeer/build/cmake/installscript.tgz /usr/local/Tseer/TseerServer/bin```
+1. ```cp /data/soft/TSeer/build/TseerServer/TseerServer/bin/TseerServer /usr/local/Tseer/TseerServer/bin/```
+1. ```cp /data/soft/TSeer/build/TseerServer/TseerServer/conf/TseerServer.conf /usr/local/Tseer/TseerServer/conf/```
+1. ```/usr/local/Tseer/TseerServer/conf/TseerServer.conf``` ,修改 store=mysql .  及 mysql 的配置。 注意：启动时，查看  tail -f  /usr/local/Tseer/TseerServer/app_log/Tseer/TseerServer/Tseer.TseerServer_db.log  日志，防止DB配置错误等。
 1. vim /usr/local/Tseer/TseerServer/conf/TseerServer.conf,localip=${本机的IP}
-1. 启动服务 ./TseerServer --config=../conf/TseerServer.conf
+1. 启动服务 ```./TseerServer --config=../conf/TseerServer.conf```
 
 ### 调试 TseerAgent
-1. mkdir -p /usr/local/Tseer/TseerAgent/bin
-1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin
-1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/
-1. vim /usr/local/Tseer/TseerAgent/conf/TseerAgent.conf，修改 localip=10.0.30.31 为TseerServer机器的IP
-1. ./TseerAgent --config=../conf/TseerAgent.conf 
+1. ```mkdir -p /usr/local/Tseer/TseerAgent/bin```
+1. ```cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin```
+1. ```cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/```
+1. ```vim /usr/local/Tseer/TseerAgent/conf/TseerAgent.conf```，修改 localip=10.0.30.31 为TseerServer机器的IP
+1. ```./TseerAgent --config=../conf/TseerAgent.conf ```
 1. 查看启动日志  tail -f /usr/local/Tseer/TseerAgent/app_log/Tseer/TseerAgent/Tseer.TseerAgent.log 
 1. 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，表示数据库字段有问题，需要修改，暂时忽略，下文中有修改mysql字段的地方，修改后即可
 1. 打包TseerAgent 和 TseerAgent.conf 为tgz文件，下载到桌面备用。接后续【安装 TseerAgent】章节
@@ -76,9 +76,9 @@ make install //执行以后，include 和 lib 在/usr/local/tars 目录
 ### 安装java jdk
 * linux版本，解压后，重命名为jdk,并拷贝到/usr/local/jdk目录 
 十，安装maven
-1. wget http://apache.fayea.com/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
-1. tar vxf apache-maven-3.2.3-bin.tar.gz
-1. mv apache-maven-3.3.9 /usr/local/maven  
+1. ```wget http://apache.fayea.com/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz```
+1. ```tar vxf apache-maven-3.2.3-bin.tar.gz```
+1. ```mv apache-maven-3.3.9 /usr/local/maven  ```
 1. 参考：https://www.jianshu.com/p/d3ea950f4191
  
 * vim /etc/profile ,添加几面几行
