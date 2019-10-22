@@ -263,7 +263,7 @@ struct NodeStat {
 1. Admin管理端，目前没有权限管理，需要优化
 
 ### C++ SDK API 功能解析
-* 代码分为三层，第一层为RouterManager->Router->LoadBalance(工厂模式，lb_all,lb_loop,lb_random,lb_static_weight,lb_consistenthash等)
+* 代码分为三层，RouterManager->Router->LoadBalance(工厂模式，lb_all,lb_loop,lb_random,lb_static_weight,lb_consistenthash等)
 * RouterManager 管理多个Router对象，结构为：map<obj,new Router>，Router对象与obj = "BussOne.priceft.price_query.price_query|IDC|0" ,每个Router对象对应一种负载均衡策略。
 * RouterManager对应了远程模式和缓存模式，当Agent不可用时，使用文件缓存模式。
 * SDK API 默认为Agent模式(非Agent模式是从TseerServer端拉取IP列表，并缓存，不支持负载均衡策略)。
