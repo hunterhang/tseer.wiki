@@ -270,10 +270,11 @@ struct NodeStat {
 * 状态上报时，只有非Agent模式和LB_GET_ALL模式，会在SDK API中记录；其它类型，都是直接发到Agent。
 * 如果判断Agent不可用？当调用Agent接口连续3次失败时，此时，更新obj->对应的Router中的有效期，延长缓存时间为 +30s。
 * Agent可用的状态下，负载均衡的策略，都是在Agent中做的，包括剔除节点，单机共享负载均衡；不可用时，在对应的负载均衡类中实现。
+* 为什么SDK APi 要每次与Agent通讯？如果SDK缓存了IP列表，则负载均衡策略在SDK上做的，那么，一台机器上的多个进程，其负载均衡策略是独立的，同一个进程踢掉的机器，需要在其它节点重新剔除，失败率会明显升高。（个人理解）
 
 ### TseerAgent 功能解析
 * 监控3个端口，Http(改造后新增的)/Tars ，负责提供2接口给SDK调用；一个接口给TseerServer调用，负责Agent的管理（配置变更，升级，卸载）。
-* 上报数据统计的结构体，每个Obj对应一个ApiRouter <std::string, ApiRouter* > ; 每个ApiRouter 对应一个LoadBalance的对应，负责具体的统计 和负载均衡的工作。
+* 上报数据统计的结构体，每个Obj对应一个ApiRouter <std::string, ApiRouter* > ; 每个ApiRouter 对应一个LoadBalance(工厂类)的对应，负责具体的统计 和负载均衡的工作。
 * 为什么某个机器的调用失败，Agent不通知其它机器？ A机器调用C失败，并不代表B机器调用C失败，因些，不需要相互通知（个人理解）。
 
 
