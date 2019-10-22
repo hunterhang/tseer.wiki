@@ -220,8 +220,10 @@ struct NodeStat {
 
 ### 性能测试
 * 单进程，执行10000次（TCP + Http）,每次调用Agent两个接口（/getRouterNode,/reportStat）
-1. [root@HSB-NDEV-001 bin]# php -f socket_client.php 
+1. TCP + Http 测试
 ```1000
+//https://github.com/hunterhang/tseer/blob/master/TSeer/TseerAgent/test/socket_client.php
+[root@HSB-NDEV-001 bin]# php -f socket_client.php 
 2000
 3000
 4000
@@ -233,8 +235,10 @@ struct NodeStat {
 平时时间：0.0001999799520048 ms,总时长：1999.9995 ms
 ```
 * 单进程，执行10000次（UDP + Http）,每次调用Agent两个接口（/getRouterNode,/reportStat）
-1. [root@HSB-NDEV-001 bin]# php -f udp_socket_client.php 
+
+1. UDP + Http 测试
 ```0.67849300 15716277660
+[root@HSB-NDEV-001 bin]# php -f udp_socket_client.php 
 1000
 2000
 3000
