@@ -1,5 +1,7 @@
-### Tseer 安装教程（Mysql版）（官方的教程是采用ETCD存储的，通过python+ shell来实现一键安装，只支持ETCD存储）
-### 本WIKI 是以mysql存储的tseer安装教程，且是单步安装，易于理解，维护及二次开发.如果本wiki中某个参数配置不对，可直接查看本项目的源码，本项目的源码是编译通过的。所有的源码库都编译安装在/usr/local目录下面
+### 说明
+* Tseer 安装教程（Mysql版）（官方的教程是采用ETCD存储的，通过python+ shell来实现一键安装，只支持ETCD存储）
+* 本WIKI 是以mysql存储的tseer安装教程，且是单步安装，易于理解，维护及二次开发.如果本wiki中某个参数配置不对，可直接查看本项目的源码，本项目的源码是编译通过的。所有的源码库都编译安装在/usr/local目录下面
+* 文末，对SDK API 和 Agent的功能做了大概说明
 #### 环境依赖
 -以下依赖中，gcc/g==,bison,flex,cmake 都可以通过yum 安装，本文中不再详细描述
 
@@ -269,7 +271,11 @@ struct NodeStat {
 * SDK API 默认为Agent模式(非Agent模式是从TseerServer端拉取IP列表，并缓存，不支持负载均衡策略)。
 * 当获取单个IP列表时，每次都从Agent获取；当获取所有的IP列表（LB_TYPE_ALL）时，首次从Agent获取，并更新缓存，缓存过期时间为5秒，有效期内，从内存中获取。
 * 状态上报时，只有非Agent模式和LB_GET_ALL模式，会在SDK API中记录；其它类型，都是直接发到Agent。
-* 如果判断Agent不可用？当调用Agent接口连续3次失败时，此时，更新obj->对应的Router中的有效期，延长缓存时间为 +30s
+* 如果判断Agent不可用？当调用Agent接口连续3次失败时，此时，更新obj->对应的Router中的有效期，延长缓存时间为 +30s。
+* Agent可用的状态下，负载均衡的策略，都是在Agent中做的，包括剔除节点，单机共享负载均衡；不可用时，在对应的负载均衡类中实现。
+
+### TseerAgent 功能解析
+
 
 
 
