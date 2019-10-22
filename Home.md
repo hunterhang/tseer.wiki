@@ -268,6 +268,7 @@ struct NodeStat {
 * RouterManager对应了远程模式和缓存模式，当Agent不可用时，使用文件缓存模式。
 * SDK API 默认为Agent模式(非Agent模式是从TseerServer端拉取IP列表，并缓存，不支持负载均衡策略)。
 * 当获取单个IP列表时，每次都从Agent获取；当获取所有的IP列表（LB_TYPE_ALL）时，首次从Agent获取，并更新缓存，缓存过期时间为5秒，有效期内，从内存中获取。
+* 状态上报时，只有非Agent模式和LB_GET_ALL模式，会在SDK API中记录；其它类型，都是直接发到Agent。
 
 
 
