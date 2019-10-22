@@ -2,7 +2,7 @@
 * Tseer 安装教程（Mysql版）（官方的教程是采用ETCD存储的，通过python+ shell来实现一键安装，只支持ETCD存储）
 * 本WIKI 是以mysql存储的tseer安装教程，且是单步安装，易于理解，维护及二次开发.如果本wiki中某个参数配置不对，可直接查看本项目的源码，本项目的源码是编译通过的。所有的源码库都编译安装在/usr/local目录下面
 * 文末，对SDK API 和 Agent的功能做了大概说明
- ### 1. 环境依赖
+ ###  环境依赖
 -以下依赖中，gcc/g==,bison,flex,cmake 都可以通过yum 安装，本文中不再详细描述
 
 * （以下的gcc/bison/flex/cmake的安装，并没有在以下说明，通过yum或者apt-get安装即可） 
@@ -17,7 +17,7 @@
 * rapidjson版本:	1.0.2版本（c++语言框架依赖,源码编译依赖）  
 
 
-### 1. 编译Tarscpp
+### 编译Tarscpp
 * wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x86_64.tar.gz
 将lib,include 库拷贝到 /usr/local/mysql 中即可。
 * 安装tarscpp(因为内部通讯协议全部是tars，包括Agent，Server的框架也是使用了tars)
@@ -28,18 +28,15 @@ cmake .
 make
 make install //执行以后，include 和 lib 在/usr/local/tars 目录
 ```
-
-二，修改TSeer中的build中的CMakeList.txt的```set(TARS_DIR "${ROOT_DIR}/thirdparty/tars")```的路径，指向/usr/local/tars。
-
-三，安装rapidjson
+### 安装rapidjson
 * git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包。
 * 拷贝include ,lib 至 /usr/local/rapidjson目录 
 * 修改TseerAgent,TseerServer目录下的CMakeList.txt 中的 ```set(RAPID_JSON_DIR "/usr/local/rapidjson/include")```[下文可能会重复描述]
 
-
-四，安装tseer
+### 安装tseer
 * 说明 安装前，修改TseerAgent，支持Http协议，来获取IP，port和数据上报，见项目中的代码已经修改，修改的详细见文末的说明。
 1. 修改TseerAgent 和 TseerServer中的安装路径 ，installpath=/usr/local
+1. 修改TSeer中的build中的CMakeList.txt的```set(TARS_DIR "${ROOT_DIR}/thirdparty/tars")```的路径，指向/usr/local/tars。
 1. 修改TseerAgent中的CMakeList.txt,添加rapidjson的路径。（可参考CMakeList.txt中的写法，或者直接看本项目中的CMakeList.txt，本项目已经修改过了）
 1. 将build中的 CMakeLists.txt 拷贝到 ../ 层中，再执行 cmake .. ,再make 
 
@@ -47,7 +44,7 @@ make install //执行以后，include 和 lib 在/usr/local/tars 目录
 * make   
 * make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer目录
 
-五，导入mysql 
+### 导入mysql 
 1. 登录mysql 终端，创建db  ；create database tseer; 
 1. 在mysql终端，导入数据。 source /data/soft/TSeer/build/mysql/db.sql
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_servicegroup_info表的 ‘key’ 字段为 ‘srvkey’; 
@@ -57,7 +54,7 @@ make install //执行以后，include 和 lib 在/usr/local/tars 目录
 1. alter table t_node_info modify column memory_size varchar(20) default "4";  
 
 
-六，启动TseerServer
+### 启动TseerServer
 1. mkdir -p /usr/local/Tseer/TseerServer/bin 
 1. cp /data/soft/TSeer/build/cmake/installscript.tgz /usr/local/Tseer/TseerServer/bin
 1. cp /data/soft/TSeer/build/TseerServer/TseerServer/bin/TseerServer /usr/local/Tseer/TseerServer/bin/
@@ -66,7 +63,7 @@ make install //执行以后，include 和 lib 在/usr/local/tars 目录
 1. vim /usr/local/Tseer/TseerServer/conf/TseerServer.conf,localip=${本机的IP}
 1. 启动服务 ./TseerServer --config=../conf/TseerServer.conf
 
-七，调试 TseerAgent
+### 调试 TseerAgent
 1. mkdir -p /usr/local/Tseer/TseerAgent/bin
 1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin
 1. cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/
@@ -76,7 +73,7 @@ make install //执行以后，include 和 lib 在/usr/local/tars 目录
 1. 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，表示数据库字段有问题，需要修改，暂时忽略，下文中有修改mysql字段的地方，修改后即可
 1. 打包TseerAgent 和 TseerAgent.conf 为tgz文件，下载到桌面备用。接后续【安装 TseerAgent】章节
 
-八，安装java jdk
+### 安装java jdk
 * linux版本，解压后，重命名为jdk,并拷贝到/usr/local/jdk目录 
 十，安装maven
 1. wget http://apache.fayea.com/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
@@ -98,7 +95,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 
 * 保存后，执行 source /etc/profile
 
-九，安装resin，类似于apache程序
+### 安装resin，类似于apache程序
 1. tar -xvf resin-4.0.49.tar.gz.  
 2. mv resin-4.0.49 resin
 3. mv resin /usr/local     
@@ -107,7 +104,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 `替换添加`
 `<web-app id="/" root-directory="webapps/seer-1.0.0-SNAPSHOT"/>`
 
-十，安装 admin后端的java程序(resin与TSeerServer部署在同一台机器)
+### 安装 admin后端的java程序(resin与TSeerServer部署在同一台机器)
 1. 进入 /data/soft/TSeer/web
 1. 修改 web/src/main/resources/system.properties 文件，seer.api.url=http://${TseerServer机器的IP}:9904/v1/interface， seer.agent.onekey.install.url=http://${TseerServer机器的IP}:9904/installscript
 1. 修改 web/src/main/resources/seer.conf,locator = Tseer.TseerServer.QueryObj@tcp -h ${TseerServer机器的IP} -p 9903 -t 50000
@@ -118,7 +115,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 * 注意：公司网络不稳定，多执行几次，直到安装成功; 127.0.0.1 是指TseerServer的服务对应的IP，自行根据实际情况修改。修改后，需要重新mvn install
 1. 在浏览器打开 http://${WebAdminIP}：8080 ，成功访问，无报错，则表示WebAdmin安装成功。
 
-十一，安装TseerAgent(按理来讲，应该放到Admin Web搭建好以后，再写这一章节，自行理解这一点)
+### 安装TseerAgent(按理来讲，应该放到Admin Web搭建好以后，再写这一章节，自行理解这一点)
 1. 调试完成TseerAgent以后，打包TseerAgent目录（包含bin文件和配置文件），以tgz结尾。后续将该将压缩包，通过web界面上传到包管理系统中
 2. 上传TseerAgent包到发布包管理；
 3. 在新机器上安装时，在新机器上输入 wget -q http://10.0.30.31:9904/router_agent?os=CentOs-6.2-64 -O TseerAger.v0.0.2.tgz，下载刚才打包的文件。注意：os 要与上传包文件的名称一致。
