@@ -3,7 +3,7 @@
 * 本WIKI 是以mysql存储的tseer安装教程，且是单步安装，易于理解，维护及二次开发.如果本wiki中某个参数配置不对，可直接查看本项目的源码，本项目的源码是编译通过的。所有的源码库都编译安装在/usr/local目录下面
 * 文末，对SDK API 和 Agent的功能做了大概说明
  ###  环境依赖
-- 以下依赖中，gcc/g==,bison,flex,cmake 都可以通过yum 安装，本文中不再详细描述
+> 以下依赖中，gcc/g==,bison,flex,cmake 都可以通过yum 安装，本文中不再详细描述
 
 * （以下的gcc/bison/flex/cmake的安装，并没有在以下说明，通过yum或者apt-get安装即可） 
 * linux内核版本:	2.6.18及以上版本（操作系统依赖）  
