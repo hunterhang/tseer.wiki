@@ -18,6 +18,14 @@
 一，编译Tarscpp
 * wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x86_64.tar.gz
 将lib,include 库拷贝到 /usr/local/mysql 中即可。
+* 安装tarscpp(因为内部通讯协议全部是tars，包括Agent，Server的框架也是使用了tars)
+```
+git clone https://github.com/TarsCloud/TarsCpp.git --recursive
+cd TarsCpp
+cmake .
+make
+make install
+```
 
 二，修改TSeer中的build中的CMakeList.txt的tars路径，本项目已经修改。
 
