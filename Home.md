@@ -39,10 +39,11 @@ make install //执行以后，include 和 lib 在/usr/local/tars 目录
 1. 修改TSeer中的build中的CMakeList.txt的```set(TARS_DIR "${ROOT_DIR}/thirdparty/tars")```的路径，指向/usr/local/tars。
 1. 修改TseerAgent中的CMakeList.txt,添加rapidjson的路径。（可参考CMakeList.txt中的写法，或者直接看本项目中的CMakeList.txt，本项目已经修改过了）
 1. 将build中的 CMakeLists.txt 拷贝到 ../ 层中，再执行 cmake .. ,再make 
-
-* cmake ../ -DINSTALL_PATH=/usr/local/tseer -DUSE_MYSQL=ON -DMYSQL_DIR=/usr/local/mysql 
-* make   
-* make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer目录
+```
+cmake ../ -DINSTALL_PATH=/usr/local/tseer -DUSE_MYSQL=ON -DMYSQL_DIR=/usr/local/mysql 
+make   
+make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer目录
+```
 
 ### 导入mysql 
 1. 登录mysql 终端，创建db  ；```create database tseer; ```
