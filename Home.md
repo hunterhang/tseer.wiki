@@ -24,10 +24,10 @@ git clone https://github.com/TarsCloud/TarsCpp.git --recursive
 cd TarsCpp
 cmake .
 make
-make install
+make install //执行以后，include 和 lib 在/usr/local/tars 目录
 ```
 
-二，修改TSeer中的build中的CMakeList.txt的tars路径，本项目已经修改。
+二，修改TSeer中的build中的CMakeList.txt的```set(TARS_DIR "${ROOT_DIR}/thirdparty/tars")```的路径，指向/usr/local/tars。
 
 三，安装rapidjson
 * git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包。
