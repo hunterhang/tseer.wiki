@@ -34,7 +34,7 @@ make install //执行以后，include 和 lib 在/usr/local/tars 目录
 * 修改TseerAgent,TseerServer目录下的CMakeList.txt 中的 ```set(RAPID_JSON_DIR "/usr/local/rapidjson/include")```[下文可能会重复描述]
 
 ### 安装tseer
-* 说明 安装前，修改TseerAgent，支持Http协议，来获取IP，port和数据上报，见项目中的代码已经修改，修改的详细见文末的说明。
+> 说明 安装前，修改TseerAgent，支持Http协议，来获取IP，port和数据上报，见项目中的代码已经修改，修改的详细见文末的说明。
 1. 修改TseerAgent 和 TseerServer中的安装路径 ，```installpath=/usr/local```
 1. 修改TSeer中的build中的CMakeList.txt的```set(TARS_DIR "${ROOT_DIR}/thirdparty/tars")```的路径，指向/usr/local/tars。
 1. 修改TseerAgent中的CMakeList.txt,添加rapidjson的路径。（可参考CMakeList.txt中的写法，或者直接看本项目中的CMakeList.txt，本项目已经修改过了）
