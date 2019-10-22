@@ -3,9 +3,8 @@
 * 本WIKI 是以mysql存储的tseer安装教程，且是单步安装，易于理解，维护及二次开发.如果本wiki中某个参数配置不对，可直接查看本项目的源码，本项目的源码是编译通过的。所有的源码库都编译安装在/usr/local目录下面
 * 文末，对SDK API 和 Agent的功能做了大概说明
  ###  环境依赖
-> 以下依赖中，gcc/g==,bison,flex,cmake 都可以通过yum 安装，本文中不再详细描述
+> 以下依赖中，gcc/g++,bison,flex,cmake 都可以通过yum 安装，本文中不再详细描述
 
-* （以下的gcc/bison/flex/cmake的安装，并没有在以下说明，通过yum或者apt-get安装即可） 
 * linux内核版本:	2.6.18及以上版本（操作系统依赖）  
 * gcc/g++版本:	4.8.1及以上版本 (支持c++11)、glibc-devel（c++语言框架依赖,源码编译依赖）  
 * bison工具版本:	2.5及以上版本（c++语言框架依赖,源码编译依赖）  
@@ -46,7 +45,7 @@ make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer
 ```
 
 ### 导入mysql 
-1. 登录mysql 终端，创建db  ；```create database tseer; ```
+1. 登录mysql 终端，创建db  ```create database tseer; ```
 1. 在mysql终端，导入数据。 source /data/soft/TSeer/build/mysql/db.sql
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_servicegroup_info表的 ‘key’ 字段为 ‘srvkey’; 
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_server_patchs 表的   KEY `index_i_2` (`tgz`(50))，删除掉，以及前面的逗号。
@@ -68,11 +67,11 @@ make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer
 1. ```mkdir -p /usr/local/Tseer/TseerAgent/bin```
 1. ```cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin```
 1. ```cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/```
-1. ```vim /usr/local/Tseer/TseerAgent/conf/TseerAgent.conf```，修改 localip=10.0.30.31 为TseerServer机器的IP
+1. ```vim /usr/local/Tseer/TseerAgent/conf/TseerAgent.conf```，修改 localip=${TseerServer机器的IP}
 1. ```./TseerAgent --config=../conf/TseerAgent.conf ```
 1. 查看启动日志  tail -f /usr/local/Tseer/TseerAgent/app_log/Tseer/TseerAgent/Tseer.TseerAgent.log 
-1. 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，表示数据库字段有问题，需要修改，暂时忽略，下文中有修改mysql字段的地方，修改后即可
 1. 打包TseerAgent 和 TseerAgent.conf 为tgz文件，下载到桌面备用。接后续【安装 TseerAgent】章节
+* 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，表示数据库字段有问题，需要修改，暂时忽略，下文中有修改mysql字段的地方，修改后即可
 
 ### 安装java jdk
 * linux版本，解压后，重命名为jdk,并拷贝到/usr/local/jdk目录 
