@@ -31,6 +31,8 @@ make install //执行以后，include 和 lib 在/usr/local/tars 目录
 
 三，安装rapidjson
 * git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包。
+* 拷贝include ,lib 至 /usr/local/rapidjson目录 
+* 修改TseerAgent,TseerServer目录下的CMakeList.txt 中的 set(RAPID_JSON_DIR "/usr/local/rapidjson/include")[下文可能会重复描述]
 
 
 四，安装tseer
