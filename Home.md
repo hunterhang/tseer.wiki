@@ -322,6 +322,11 @@ struct NodeStat {
 * 上报数据统计的结构体，每个Obj对应一个ApiRouter <std::string, ApiRouter* > ; 每个ApiRouter 对应一个LoadBalance(工厂类)的对应，负责具体的统计 和负载均衡的工作。
 * 为什么某个机器的调用失败，Agent不通知其它机器？ A机器调用C失败，并不代表B机器调用C失败，因些，不需要相互通知（个人理解）。
 
+### （HSB）内部体验
+Web管理端： http://10.0.30.31:8080
+编译机器：http://10.0.30.31/home/zhanghong/TSeer/
+部署目录：/usr/local/Tseer
+
 
 
 
