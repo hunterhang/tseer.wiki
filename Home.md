@@ -1,27 +1,30 @@
-         * [说明](#说明)
-         * [通俗的介绍Tseer](#通俗的介绍tseer)
-         * [使用Tseer的背景](#使用tseer的背景)
-         * [环境依赖](#环境依赖)
-         * [编译Tarscpp](#编译tarscpp)
-         * [安装rapidjson](#安装rapidjson)
-         * [安装tseer](#安装tseer)
-         * [导入mysql](#导入mysql)
-         * [启动TseerServer](#启动tseerserver)
-         * [调试 TseerAgent](#调试-tseeragent)
-         * [安装java jdk](#安装java-jdk)
-         * [安装resin，类似于apache程序](#安装resin类似于apache程序)
-         * [安装 admin后端的java程序(resin与TSeerServer部署在同一台机器)](#安装-admin后端的java程序resin与tseerserver部署在同一台机器)
-         * [安装TseerAgent](#安装tseeragent)
-         * [二次改造的说明](#二次改造的说明)
-         * [Agent新增的Http接口](#agent新增的http接口)
-               * [getRouterNode 获取调用 的IP，Port](#getrouternode-获取调用-的ipport)
-               * [reportStat 上报接口调用状态](#reportstat-上报接口调用状态)
-         * [管理端效果展示](#管理端效果展示)
-         * [性能测试](#性能测试)
-         * [在PHP团队的应用](#在php团队的应用)
-         * [C   SDK API 功能解析](#c-sdk-api-功能解析)
-         * [TseerAgent 功能解析](#tseeragent-功能解析)
-         * [（HSB）内部体验](#hsb内部体验)
+### 目录
+ * [说明](#说明)
+ * [通俗的介绍Tseer](#通俗的介绍tseer)
+ * [使用Tseer的背景](#使用tseer的背景)
+ * [安装教程](#安装教程)
+	* [环境依赖](#环境依赖)
+	* [编译Tarscpp](#编译tarscpp)
+	* [安装rapidjson](#安装rapidjson)
+	* [安装tseer](#安装tseer)
+	* [导入mysql](#导入mysql)
+	* [启动TseerServer](#启动tseerserver)
+	* [调试 TseerAgent](#调试-tseeragent)
+	* [安装java jdk](#安装java-jdk)
+	* [安装resin，类似于apache程序](#安装resin类似于apache程序)
+	* [安装 admin后端的java程序(resin与TSeerServer部署在同一台机器)](#安装-admin后端的java程序resin与tseerserver部署在同一台机器)
+	* [安装TseerAgent](#安装tseeragent)
+ * [二次改造的说明](#二次改造的说明)
+ * [Agent新增的Http接口](#agent新增的http接口)
+	   * [getRouterNode 获取调用 的IP，Port](#getrouternode-获取调用-的ipport)
+	   * [reportStat 上报接口调用状态](#reportstat-上报接口调用状态)
+ * [管理端效果展示](#管理端效果展示)
+ * [性能测试](#性能测试)
+ * [在PHP团队的应用](#在php团队的应用)
+ * [源码解析](#源码解析)
+	* [C   SDK API 功能解析](#c-sdk-api-功能解析)
+	* [TseerAgent 功能解析](#tseeragent-功能解析)
+ * [（HSB）内部体验](#hsb内部体验)
 
 ### 说明
 * **Tseer 安装教程（Mysql版）**（官方的教程是采用ETCD存储的，通过python+ shell来实现一键安装，只支持ETCD存储）
@@ -41,7 +44,8 @@
 * C++/PHP 的微服务组件,实现服务发现、熔断、负载均衡的作用。
 * PHP团队的痛点. PHP服务的调用链路通常是:A服务->Nginx(4层代理)->B服务，改造后，可实现点对点通讯（A服务->B服务）。
 
- ###  环境依赖
+### 安装教程
+####  环境依赖
 > 以下依赖中，gcc/g++,bison,flex,cmake 都可以通过yum 安装，本文中不再详细描述
 
 * linux内核版本:	2.6.18及以上版本（操作系统依赖）  
@@ -55,7 +59,7 @@
 * rapidjson版本:	1.0.2版本（c++语言框架依赖,源码编译依赖）  
 
 
-### 编译Tarscpp
+#### 编译Tarscpp
 * wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.33-linux-glibc2.5-x86_64.tar.gz
 将lib,include 库拷贝到 /usr/local/mysql 中即可。
 * 安装tarscpp(因为内部通讯协议全部是tars，包括Agent，Server的框架也是使用了tars)
@@ -66,12 +70,12 @@ cmake .
 make
 make install //执行以后，include 和 lib 在/usr/local/tars 目录
 ```
-### 安装rapidjson
+#### 安装rapidjson
 * git clone https://github.com/Tencent/rapidjson.git，最好直接下载压缩包。
 * 拷贝include ,lib 至 /usr/local/rapidjson目录 
 * 修改TseerAgent,TseerServer目录下的CMakeList.txt 中的 ```set(RAPID_JSON_DIR "/usr/local/rapidjson/include")```[下文可能会重复描述]
 
-### 安装tseer
+#### 安装tseer
 > 说明 安装前，修改TseerAgent，支持Http协议，来获取IP，port和数据上报，见项目中的代码已经修改，修改的详细见文末的说明。
 1. 修改TseerAgent 和 TseerServer中的安装路径 ，```installpath=/usr/local```
 1. 修改TSeer中的build中的CMakeList.txt的```set(TARS_DIR "${ROOT_DIR}/thirdparty/tars")```的路径，指向/usr/local/tars。
@@ -83,7 +87,7 @@ make
 make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer目录
 ```
 
-### 导入mysql 
+#### 导入mysql 
 1. 登录mysql 终端，创建db  ```create database tseer; ```
 1. 在mysql终端，导入数据。 source /data/soft/TSeer/build/mysql/db.sql
 1. 修改 /data/soft/TSeer/build/mysql/db.sql 中的 t_servicegroup_info表的 ‘key’ 字段为 ‘srvkey’; 
@@ -93,7 +97,7 @@ make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer
 1. ```alter table t_node_info modify column memory_size varchar(20) default "4"; ``` 
 
 
-### 启动TseerServer
+#### 启动TseerServer
 1. ```mkdir -p /usr/local/Tseer/TseerServer/bin ```
 1. ```cp /data/soft/TSeer/build/cmake/installscript.tgz /usr/local/Tseer/TseerServer/bin```
 1. ```cp /data/soft/TSeer/build/TseerServer/TseerServer/bin/TseerServer /usr/local/Tseer/TseerServer/bin/```
@@ -102,7 +106,7 @@ make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer
 1. vim /usr/local/Tseer/TseerServer/conf/TseerServer.conf,localip=${本机的IP}
 1. 启动服务 ```./TseerServer --config=../conf/TseerServer.conf```
 
-### 调试 TseerAgent
+#### 调试 TseerAgent
 1. ```mkdir -p /usr/local/Tseer/TseerAgent/bin```
 1. ```cp /data/soft/TSeer/build/TseerAgent/TseerAgent/bin/TseerAgent /usr/local/Tseer/TseerAgent/bin```
 1. ```cp /data/soft/TSeer/build/TseerAgent/TseerAgent/conf/TseerAgent.conf /usr/local/Tseer/TseerAgent/conf/```
@@ -112,7 +116,7 @@ make install, 执行后，在build目录中，生成了 TseerAgent，TseerServer
 1. 打包TseerAgent 和 TseerAgent.conf 为tgz文件，下载到桌面备用。接后续【安装 TseerAgent】章节
 * 注意：Tseer.TseerAgent_HeartBeat.log 中出现 Agent regist failed, ret:-1，表示数据库字段有问题，需要修改，暂时忽略，下文中有修改mysql字段的地方，修改后即可
 
-### 安装java jdk
+#### 安装java jdk
 * linux版本，解压后，重命名为jdk,并拷贝到/usr/local/jdk目录 
 十，安装maven
 1. ```wget http://apache.fayea.com/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz```
@@ -135,7 +139,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 
 * 保存后，执行 source /etc/profile
 
-### 安装resin，类似于apache程序
+#### 安装resin，类似于apache程序
 1. tar -xvf resin-4.0.49.tar.gz.  
 2. mv resin-4.0.49 resin
 3. mv resin /usr/local     
@@ -144,7 +148,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 `替换添加`
 `<web-app id="/" root-directory="webapps/seer-1.0.0-SNAPSHOT"/>`
 
-### 安装 admin后端的java程序(resin与TSeerServer部署在同一台机器)
+#### 安装 admin后端的java程序(resin与TSeerServer部署在同一台机器)
 1. 进入 /data/soft/TSeer/web
 1. 修改 web/src/main/resources/system.properties 文件，seer.api.url=http://${TseerServer机器的IP}:9904/v1/interface， seer.agent.onekey.install.url=http://${TseerServer机器的IP}:9904/installscript
 1. 修改 web/src/main/resources/seer.conf,locator = Tseer.TseerServer.QueryObj@tcp -h ${TseerServer机器的IP} -p 9903 -t 50000
@@ -155,7 +159,7 @@ export PATH=$PATH:$MAVEN_HOME/bin
 * 注意：公司网络不稳定，多执行几次，直到安装成功; 127.0.0.1 是指TseerServer的服务对应的IP，自行根据实际情况修改。修改后，需要重新mvn install
 1. 在浏览器打开 http://${WebAdminIP}：8080 ，成功访问，无报错，则表示WebAdmin安装成功。
 
-### 安装TseerAgent
+#### 安装TseerAgent
 > 按理来讲，应该放到Admin Web搭建好以后，再写这一章节，自行理解这一点
 1. 调试完成TseerAgent以后，打包TseerAgent目录（包含bin文件和配置文件），以tgz结尾。后续将该将压缩包，通过web界面上传到包管理系统中
 2. 上传TseerAgent包到发布包管理；
@@ -330,8 +334,8 @@ struct NodeStat {
 1. 由于C++的API中，有负责维护缓存文件；可以考虑，对TseerAgent做二次改造，也维护一个缓存文件，在TseerAgent挂掉时，PHP进程可以读取缓存文件
 1. 注意链接池中的黏包问题，如果此处不好处理，可以考虑将Http协议换成Json协议或者PB协议，此时需要对Agent做二次改造
 1. Admin管理端，目前没有权限管理，需要优化
-
-### C++ SDK API 功能解析
+### 源码解析
+#### C++ SDK API 功能解析
 * 代码分为三层，RouterManager->Router->LoadBalance(工厂模式，lb_all,lb_loop,lb_random,lb_static_weight,lb_consistenthash等)
 * RouterManager 管理多个Router对象，结构为：map<obj,new Router>，Router对象与obj = "BussOne.priceft.price_query.price_query|IDC|0" ,每个Router对象对应一种负载均衡策略。
 * RouterManager对应了远程模式和缓存模式，当Agent不可用时，使用文件缓存模式。
@@ -342,7 +346,7 @@ struct NodeStat {
 * Agent可用的状态下，负载均衡的策略，都是在Agent中做的，包括剔除节点，单机共享负载均衡；不可用时，在对应的负载均衡类中实现。
 * 为什么SDK APi 要每次与Agent通讯？如果SDK缓存了IP列表，则负载均衡策略在SDK上做的，那么，一台机器上的多个进程，其负载均衡策略是独立的，同一个进程踢掉的机器，需要在其它节点重新剔除，失败率会明显升高。（个人理解）
 
-### TseerAgent 功能解析
+#### TseerAgent 功能解析
 * 监控3个端口，Http(改造后新增的)/Tars ，负责提供2接口给SDK调用；一个接口给TseerServer调用，负责Agent的管理（配置变更，升级，卸载）。
 * 上报数据统计的结构体，每个Obj对应一个ApiRouter <std::string, ApiRouter* > ; 每个ApiRouter 对应一个LoadBalance(工厂类)的对应，负责具体的统计 和负载均衡的工作。
 * 为什么某个机器的调用失败，Agent不通知其它机器？ A机器调用C失败，并不代表B机器调用C失败，因些，不需要相互通知（个人理解）。
