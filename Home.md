@@ -10,7 +10,7 @@
 1. 每台机器上部署TseerAgent，负载从TseerServer拉取IP列表，并缓存在本地。当在A服务调用B服务前，需要先调用TseerAgent获取一个IP，Port。完成服务调用后，A服务需要向TseerAgent上报调用状态（时延，IP，PORT，是否超时等）
 1. 有C++/Java SDK，使用时，不需要关心细节；PHP语言使用时，可参考C++ SDK的实现原理，封装一个PHP SDK.
 1. WEB管理端，负责添加，修改，删除IP,PORT。 缩扩容时，会使用到。
-* 官方开源地址 https://github.com/Tencent/TSeer
+1. 官方开源地址 https://github.com/Tencent/TSeer
 
 ### 使用Tseer的背景
 * C++/PHP 的微服务组件,实现服务发现、熔断、负载均衡的作用。
