@@ -1,3 +1,28 @@
+         * [说明](#说明)
+         * [通俗的介绍Tseer](#通俗的介绍tseer)
+         * [使用Tseer的背景](#使用tseer的背景)
+         * [环境依赖](#环境依赖)
+         * [编译Tarscpp](#编译tarscpp)
+         * [安装rapidjson](#安装rapidjson)
+         * [安装tseer](#安装tseer)
+         * [导入mysql](#导入mysql)
+         * [启动TseerServer](#启动tseerserver)
+         * [调试 TseerAgent](#调试-tseeragent)
+         * [安装java jdk](#安装java-jdk)
+         * [安装resin，类似于apache程序](#安装resin类似于apache程序)
+         * [安装 admin后端的java程序(resin与TSeerServer部署在同一台机器)](#安装-admin后端的java程序resin与tseerserver部署在同一台机器)
+         * [安装TseerAgent](#安装tseeragent)
+         * [二次改造的说明](#二次改造的说明)
+         * [Agent新增的Http接口](#agent新增的http接口)
+               * [getRouterNode 获取调用 的IP，Port](#getrouternode-获取调用-的ipport)
+               * [reportStat 上报接口调用状态](#reportstat-上报接口调用状态)
+         * [管理端效果展示](#管理端效果展示)
+         * [性能测试](#性能测试)
+         * [在PHP团队的应用](#在php团队的应用)
+         * [C   SDK API 功能解析](#c-sdk-api-功能解析)
+         * [TseerAgent 功能解析](#tseeragent-功能解析)
+         * [（HSB）内部体验](#hsb内部体验)
+
 ### 说明
 * **Tseer 安装教程（Mysql版）**（官方的教程是采用ETCD存储的，通过python+ shell来实现一键安装，只支持ETCD存储）
 * 本WIKI 是以mysql存储的tseer安装教程，且是单步安装，易于理解，维护及二次开发.如果本wiki中某个参数配置不对，可直接查看本项目的源码，本项目的源码是编译通过的。所有的源码库都编译安装在/usr/local目录下面
