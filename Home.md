@@ -323,9 +323,9 @@ struct NodeStat {
 * 为什么某个机器的调用失败，Agent不通知其它机器？ A机器调用C失败，并不代表B机器调用C失败，因些，不需要相互通知（个人理解）。
 
 ### （HSB）内部体验
-Web管理端： http://10.0.30.31:8080
-编译机器：http://10.0.30.31/home/zhanghong/TSeer/
-部署目录：/usr/local/Tseer
+1. Web管理端： http://10.0.30.31:8080
+1. 编译机器：http://10.0.30.31/home/zhanghong/TSeer/
+1. 部署目录：/usr/local/Tseer
 
 
 
