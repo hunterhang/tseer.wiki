@@ -1,5 +1,4 @@
-### 目录
- * [说明](#说明)
+ * [Tseer安装教程说明(Mysql版本)](#tseer安装教程说明mysql版本)
  * [通俗的介绍Tseer](#通俗的介绍tseer)
  * [使用Tseer的背景](#使用tseer的背景)
  * [安装教程](#安装教程)
@@ -15,9 +14,8 @@
 	* [安装 admin后端的java程序(resin与TSeerServer部署在同一台机器)](#安装-admin后端的java程序resin与tseerserver部署在同一台机器)
 	* [安装TseerAgent](#安装tseeragent)
  * [二次改造的说明](#二次改造的说明)
- * [Agent新增的Http接口](#agent新增的http接口)
-	   * [getRouterNode 获取调用 的IP，Port](#getrouternode-获取调用-的ipport)
-	   * [reportStat 上报接口调用状态](#reportstat-上报接口调用状态)
+	* [getRouterNode 获取调用 的IP，Port](#getrouternode-获取调用-的ipport)
+	* [reportStat 上报接口调用状态](#reportstat-上报接口调用状态)
  * [管理端效果展示](#管理端效果展示)
  * [性能测试](#性能测试)
  * [在PHP团队的应用](#在php团队的应用)
@@ -26,7 +24,7 @@
 	* [TseerAgent 功能解析](#tseeragent-功能解析)
  * [（HSB）内部体验](#hsb内部体验)
 
-### 说明
+### Tseer安装教程说明(Mysql版本)
 * **Tseer 安装教程（Mysql版）**（官方的教程是采用ETCD存储的，通过python+ shell来实现一键安装，只支持ETCD存储）
 * 本WIKI 是以mysql存储的tseer安装教程，且是单步安装，易于理解，维护及二次开发.如果本wiki中某个参数配置不对，可直接查看本项目的源码，本项目的源码是编译通过的。所有的源码库都编译安装在/usr/local目录下面
 * 文末，对SDK API 和 Agent的功能做了简要描述
@@ -172,8 +170,8 @@ export PATH=$PATH:$MAVEN_HOME/bin
 * Agent 支持Http协议，接口详细见 TSeerAgent/test 目录下的PHP测试文件(https://github.com/hunterhang/tseer/blob/master/TSeer/TseerAgent/test/socket_client.php )
 * 新增了2个文件（RouterHttpImp.cpp，RouterHttpImp.h），修改了 TseerAgentServer.cpp 文件，TSeerAgent/CMakeList.txt中新增rapidjson的路径引用。  
 * Http接口，只是将之前的tars协议转换成json协议。  
-### Agent新增的Http接口
-##### getRouterNode 获取调用 的IP，Port
+> Agent新增的Http接口
+#### getRouterNode 获取调用 的IP，Port
 * url: /getRouterNode
 * body:
 ```
@@ -217,7 +215,7 @@ struct AgentRouterResponse
 	4 optional vector<RouterNodeInfo> resultList; //服务节点信息
 };
 ```
-##### reportStat 上报接口调用状态
+#### reportStat 上报接口调用状态
 * url: /reportStat
 * body:
 ```
