@@ -349,10 +349,167 @@ struct NodeStat {
 * 上报数据统计的结构体，每个Obj对应一个ApiRouter <std::string, ApiRouter* > ; 每个ApiRouter 对应一个LoadBalance(工厂类)的对应，负责具体的统计 和负载均衡的工作。
 * 为什么某个机器的调用失败，Agent不通知其它机器？ A机器调用C失败，并不代表B机器调用C失败，因些，不需要相互通知（个人理解）。
 
+#### 封装PHP扩展
+> 如果会写PHP扩展,直接封装C++ 的SDK会比较方便,也不需要对Agent做二次改造. 可能是AgentSdk的逻辑比较复杂引起的,没有深入研究.
+> 本人封装了扩展,不太完善.做了初步的压力测试,性能比直接封装PHP的链接池的性能要低一倍.
+> 下面把代码提供出来,比较粗略. 仅供参考(时间原因,写得比较粗糙,没有深入研究,PHP扩展语法比较复杂).
+* get_router($arr) 获取IP,Port. 返回array
+```
+PHP_FUNCTION(get_router)
+{
+        zval *array, *entry;
+        zend_string *string_key;
+        zend_string *new_key;
+        zend_ulong num_key;
+        zend_long change_to_upper=0;
+
+        if (zend_parse_parameters(ZEND_NUM_ARGS(), "a|l", &array, &change_to_upper) == FAILURE) {
+                return;
+        }
+
+        array_init_size(return_value, zend_hash_num_elements(Z_ARRVAL_P(array)));
+
+        Tseerapi::RouterRequest req;
+        req.lbGetType = Tseerapi::LB_GET_ALL;
+        ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(array), num_key, string_key, entry) {
+                if(Z_TYPE_P(entry) == IS_STRING)
+                {
+                        zend_string *val = zval_get_string(entry);
+                        if(std::string(string_key->val) == "obj")
+                        {
+                                req.obj = val->val;
+                        }
+                        if(std::string(string_key->val) == "set_info")
+                        {
+                                req.setInfo = val->val;
+                        }
+                        zend_string_release(val);
+                }else if(Z_TYPE_P(entry) == IS_LONG)
+                {
+                        if(std::string(string_key->val) == "lb_get_type")
+                        {
+                                zend_long val = zval_get_long(entry);
+                                req.lbGetType = (Tseerapi::LB_GET_TYPE)(val);
+                        }
+
+                }
+
+        } ZEND_HASH_FOREACH_END();
+        if(req.obj.empty())
+        {
+                php_error(E_WARNING, "array->obj is empty!\n");
+                return ;
+        }
+
+        std::string err;
+        int ret = ApiGetRoute(req,err);
+        array_init(return_value);
+        add_assoc_long(return_value,"ret",ret);
+        add_assoc_string(return_value,"err_msg",(char *)err.c_str());
+        add_assoc_string(return_value,"ip",(char *)req.ip.c_str());
+        add_assoc_long(return_value,"port",req.port);
+        return ;
+```
+* report_state($arr) 获取上报结果,返回array
+```
+PHP_FUNCTION(report_state)
+{
+        zval *array, *entry;
+        zend_string *string_key;
+        zend_string *new_key;
+        zend_ulong num_key;
+        zend_long change_to_upper=0;
+        zend_long ret;
+        zend_long timecost;
+
+        if (zend_parse_parameters(ZEND_NUM_ARGS(), "a|l", &array, &change_to_upper) == FAILURE) {
+                return;
+        }
+
+        array_init_size(return_value, zend_hash_num_elements(Z_ARRVAL_P(array)));
+
+        Tseerapi::RouterRequest req;
+        req.lbGetType = Tseerapi::LB_GET_ALL;
+        ZEND_HASH_FOREACH_KEY_VAL(Z_ARRVAL_P(array), num_key, string_key, entry) {
+                if(Z_TYPE_P(entry) == IS_STRING)
+                {
+                        zend_string *val = zval_get_string(entry);
+                        if(std::string(string_key->val) == "obj")
+                        {
+                                req.obj = val->val;
+                        }
+                        if(std::string(string_key->val) == "set_info")
+                        {
+                                req.setInfo = val->val;
+                        }
+                        zend_string_release(val);
+                }else if(Z_TYPE_P(entry) == IS_LONG)
+                {
+                        if(std::string(string_key->val) == "lb_get_type")
+                        {
+                                zend_long val = zval_get_long(entry);
+                                req.lbGetType = (Tseerapi::LB_GET_TYPE)(val);
+                        }
+                        if(std::string(string_key->val) == "ret")
+                        {
+                                ret = zval_get_long(entry);
+
+                        }
+                        if(std::string(string_key->val) == "timecost")
+                        {
+                                timecost = zval_get_long(entry);
+                        }
+
+                }
+
+        } ZEND_HASH_FOREACH_END();
+        if(req.obj.empty())
+        {
+                php_error(E_WARNING, "array->obj is empty!\n");
+                return ;
+        }
+
+        std::string err;
+        int ret1 = ApiRouteResultUpdate(req,ret,timecost,err);
+        array_init(return_value);
+        add_assoc_long(return_value,"ret1",ret);
+        add_assoc_string(return_value,"err_msg",(char *)err.c_str());
+        return ;
+}
+```
+* PHP 调用
+```
+$res = get_router(array("obj"=>"BussOne.priceft.price_query.price_query","lb_get_type"=>2));
+{
+  ["ret"]=>
+  int(0)
+  ["err_msg"]=>
+  string(0) ""
+  ["ip"]=>
+  string(10) "10.8.10.24"
+  ["port"]=>
+  int(6555)
+}
+$ret = get_router(array("obj"=>"BussOne.priceft.price_query.price_query","lb_get_type"=>2,"ret"=>0,"timecost"=>200));
+{  
+  ["ret"]=>
+  int(0)
+  ["err_msg"]=>
+  string(0) ""
+}
+```
+* 其它编译参数,备注
+```
+./ext_skel --extname=tseer --proto=./tseer_functions.def 
+./configure --with-php-config=/usr/local/php5.6/bin/php-config  CC="g++" CPPFLAGS="-I/data/soft/TSeer/api/cplus/Tseerapi/lib/" LIBS="-l/data/soft/TSeer/api/cplus/Tseerapi/lib/libtseerapi.a" 
+```
+
 ### （HSB）内部体验
 1. Web管理端： http://10.0.30.31:8080
 1. 编译机器：http://10.0.30.31/home/zhanghong/TSeer/
 1. 部署目录：/usr/local/Tseer
+
+
 
 
 
